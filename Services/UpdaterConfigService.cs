@@ -63,6 +63,7 @@ public class UpdaterConfigService
             current.MigrateWhitelist = config.MigrateWhitelist;
             current.MigrateBridge = config.MigrateBridge;
             current.CopyServerJson = config.CopyServerJson;
+            current.FuzzyMatchByName = config.FuzzyMatchByName;
 
             root["Updater"] = JObject.FromObject(current);
             GetBridge()?.WriteConfig(root);

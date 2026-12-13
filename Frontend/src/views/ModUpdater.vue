@@ -26,6 +26,7 @@ const form = ref<UpdaterConfig>({
   migrateWhitelist: true,
   migrateBridge: true,
   copyServerJson: true,
+  fuzzyMatchByName: true,
 });
 
 const load = async () => {
@@ -146,6 +147,10 @@ const columns = [
         <div class="flex items-center justify-between">
           <span class="text-xs">复制 white/ops/封禁 json</span>
           <t-switch v-model="form.copyServerJson" />
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-xs">哈希未命中时按名称搜索</span>
+          <t-switch v-model="form.fuzzyMatchByName" />
         </div>
       </div>
 

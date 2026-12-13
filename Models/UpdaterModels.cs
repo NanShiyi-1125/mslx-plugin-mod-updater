@@ -31,6 +31,9 @@ public class UpdaterConfig
 
     /// <summary>复制白名单、OP、封禁等根目录 json</summary>
     public bool CopyServerJson { get; set; } = true;
+
+    /// <summary>哈希无法匹配时，按文件名在资源中心搜索同名项目</summary>
+    public bool FuzzyMatchByName { get; set; } = true;
 }
 
 public class ModResolution

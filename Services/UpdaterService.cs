@@ -1,6 +1,10 @@
 using System.Net.Http;
 using System.Text;
+using System.Text.RegularExpressions;
+using Microsoft.Extensions.DependencyInjection;
 using MSLX.Plugin.ModUpdater.Models;
+using MSLX.SDK.IServices;
+using MSLX.SDK.Models.Resources;
 using Newtonsoft.Json.Linq;
 
 namespace MSLX.Plugin.ModUpdater.Services;
@@ -13,13 +17,18 @@ public class UpdaterService
     private static readonly HttpClient Http = new() { Timeout = TimeSpan.FromMinutes(5) };
     private readonly UpdaterConfigService _configService;
     private readonly PluginMigrationService _migration;
+    private readonly IServiceProvider _services;
     private readonly ModrinthClient _modrinth = new();
+    private static readonly Regex VersionSuffix = new(@"[-_+ ]?(v?\d+(\.\d+){1,4}[^ ]*)$", RegexOptions.IgnoreCase);
 
-    public UpdaterService(UpdaterConfigService configService, PluginMigrationService migration)
+    public UpdaterService(UpdaterConfigService configService, PluginMigrationService migration, IServiceProvider services)
     {
         _configService = configService;
         _migration = migration;
+        _services = services;
     }
+
+    private IUnifiedResourceService? Resources => _services.GetService<IUnifiedResourceService>();
 
     private static string? GetBase(uint serverId)
     {
@@ -71,17 +80,44 @@ public class UpdaterService
 
             if (!lookup.TryGetValue(sha1, out var version))
             {
-                item.Reason = "Modrinth 上找不到（可能来自 CurseForge、GitHub 或本地修改）";
-                report.Unresolved.Add(item);
+                // 哈希查不到时，按文件名在资源中心搜同名项目（覆盖 CurseForge 来源）
+                var byName = config.FuzzyMatchByName ? await SearchByNameAsync(fileName, config.GameVersion, config.Loader) : null;
+                if (byName == null)
+                {
+                    item.Reason = "Modrinth 哈希未命中，按文件名也没找到同名项目";
+                    report.Unresolved.Add(item);
+                    report.Items.Add(item);
+                    continue;
+                }
+
+                item.ProjectId = byName.Value.Id;
+                item.ProjectTitle = byName.Value.Name;
+                item.Reason = "按文件名匹配";
+
+                var fuzzy = await ResolveTargetAsync(item.ProjectId, config.GameVersion, config.Loader);
+                if (fuzzy == null)
+                {
+                    item.Reason = $"按名称匹配到了，但没有 {config.GameVersion} / {config.Loader} 的版本";
+                    report.Unresolved.Add(item);
+                    report.Items.Add(item);
+                    continue;
+                }
+
+                item.Resolved = true;
+                item.TargetVersion = fuzzy.Value.Version;
+                item.DownloadUrl = fuzzy.Value.Url;
+                item.TargetFileName = fuzzy.Value.FileName;
+                report.Resolved++;
                 report.Items.Add(item);
+                await Task.Delay(150);
                 continue;
             }
 
             item.ProjectId = (string?)version["project_id"] ?? "";
             item.ProjectTitle = item.ProjectId;
 
-            var latest = await _modrinth.GetLatestVersionAsync(item.ProjectId, config.GameVersion, config.Loader);
-            if (latest == null)
+            var resolved = await ResolveTargetAsync(item.ProjectId, config.GameVersion, config.Loader);
+            if (resolved == null)
             {
                 item.Reason = $"没有 {config.GameVersion} / {config.Loader} 的版本";
                 report.Unresolved.Add(item);
@@ -89,27 +125,92 @@ public class UpdaterService
                 continue;
             }
 
-            var picked = ModrinthClient.PickPrimaryFile(latest);
-            if (picked == null)
-            {
-                item.Reason = "版本里没有可用文件";
-                report.Unresolved.Add(item);
-                report.Items.Add(item);
-                continue;
-            }
-
             item.Resolved = true;
-            item.TargetVersion = (string?)latest["version_number"] ?? "";
-            item.DownloadUrl = picked.Value.Url;
-            item.TargetFileName = picked.Value.FileName;
+            item.TargetVersion = resolved.Value.Version;
+            item.DownloadUrl = resolved.Value.Url;
+            item.TargetFileName = resolved.Value.FileName;
             report.Resolved++;
             report.Items.Add(item);
 
-            await Task.Delay(200);
+            await Task.Delay(150);
         }
 
         report.Messages.Add($"共 {report.TotalMods} 个 mod，可解析 {report.Resolved} 个，待处理 {report.Unresolved.Count} 个。");
         return report;
+    }
+
+    /// <summary>
+    /// 去掉版本号后按名字在资源中心搜索，只接受名称完全一致的候选
+    /// </summary>
+    private async Task<(string Id, string Name)?> SearchByNameAsync(string fileName, string gameVersion, string loader)
+    {
+        var resources = Resources;
+        if (resources == null) return null;
+
+        var baseName = Path.GetFileNameWithoutExtension(fileName);
+        var query = VersionSuffix.Replace(baseName, "").Replace('_', ' ').Trim();
+        if (query.Length < 3) return null;
+
+        try
+        {
+            var result = await resources.SearchAsync(new ResourceSearchFilter
+            {
+                Query = query,
+                Type = ResourceType.Mod,
+                GameVersion = gameVersion,
+                GameLoaders = new List<string> { loader },
+                Limit = 8,
+                UseMirror = true
+            });
+
+            var target = result?.Items?
+                .FirstOrDefault(x => Normalize(x.Name) == Normalize(query));
+
+            return target == null ? null : (target.Id, target.Name ?? query);
+        }
+        catch (Exception ex)
+        {
+            SDK.MSLX.Logger.Warn($"[ModUpdater] 按名称搜索 {query} 失败：{ex.Message}");
+            return null;
+        }
+    }
+
+    private static string Normalize(string? value)
+        => new string((value ?? "").Where(char.IsLetterOrDigit).ToArray()).ToLowerInvariant();
+
+    /// <summary>
+    /// 优先走面板资源中心查询版本（同时覆盖 Modrinth 与 CurseForge 镜像），失败再回退 Modrinth API
+    /// </summary>
+    private async Task<(string Version, string Url, string FileName)?> ResolveTargetAsync(string projectId, string gameVersion, string loader)
+    {
+        var resources = Resources;
+        if (resources != null)
+        {
+            try
+            {
+                var versions = await resources.GetVersionsAsync(projectId, ResourceProviderType.Modrinth, gameVersion, loader, false);
+                if (versions != null)
+                {
+                    var picked = versions.FirstOrDefault(v => !string.IsNullOrWhiteSpace(v.DownloadUrl));
+                    if (picked != null)
+                    {
+                        return (picked.VersionNumber ?? picked.Name ?? "", picked.DownloadUrl, picked.Filename ?? "");
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                SDK.MSLX.Logger.Warn($"[ModUpdater] 资源中心查询 {projectId} 失败：{ex.Message}");
+            }
+        }
+
+        var latest = await _modrinth.GetLatestVersionAsync(projectId, gameVersion, loader);
+        if (latest == null) return null;
+
+        var file = ModrinthClient.PickPrimaryFile(latest);
+        if (file == null) return null;
+
+        return ((string?)latest["version_number"] ?? "", file.Value.Url, file.Value.FileName);
     }
 
     public async Task<UpgradeReport> ApplyAsync(bool copyWorlds)

@@ -9,6 +9,7 @@ export interface UpdaterConfig {
   migrateWhitelist: boolean;
   migrateBridge: boolean;
   copyServerJson: boolean;
+  fuzzyMatchByName: boolean;
 }
 
 export interface ModResolution {
