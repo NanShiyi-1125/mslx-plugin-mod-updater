@@ -1,4 +1,4 @@
-(function(){"use strict";try{if(typeof document<"u"){var e=document.createElement("style");e.appendChild(document.createTextNode("@keyframes t-spin{0%{transform:rotate(0)}to{transform:rotate(360deg)}}.t-icon{display:inline-block;vertical-align:middle;width:1em;height:1em}.t-icon:before{font-family:unset}.t-icon-loading{animation:t-spin 1s linear infinite}.t-icon.t-size-s,i.t-size-s{font-size:14px}.t-icon.t-size-m,i.t-size-m{font-size:16px}.t-icon.t-size-l,i.t-size-l{font-size:18px}.mod-updater[data-v-e3082b25]{width:100%}.grid[data-v-e3082b25]{display:grid}.grid-cols-1[data-v-e3082b25]{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2[data-v-e3082b25]{grid-template-columns:repeat(2,minmax(0,1fr))}.mx-auto[data-v-e3082b25]{margin-left:auto;margin-right:auto}.mb-1[data-v-e3082b25]{margin-bottom:.25rem}.mb-3[data-v-e3082b25]{margin-bottom:.75rem}.mb-4[data-v-e3082b25]{margin-bottom:1rem}.mt-0\\.5[data-v-e3082b25]{margin-top:.125rem}.mt-2[data-v-e3082b25]{margin-top:.5rem}.w-full[data-v-e3082b25]{width:100%}.flex[data-v-e3082b25]{display:flex}.shrink-0[data-v-e3082b25]{flex-shrink:0}.flex-col[data-v-e3082b25]{flex-direction:column}.items-start[data-v-e3082b25]{align-items:flex-start}.items-center[data-v-e3082b25]{align-items:center}.justify-between[data-v-e3082b25]{justify-content:space-between}.gap-1[data-v-e3082b25]{gap:.25rem}.gap-2[data-v-e3082b25]{gap:.5rem}.gap-3[data-v-e3082b25]{gap:.75rem}.border[data-v-e3082b25]{border-width:1px}.border-b[data-v-e3082b25]{border-bottom-width:1px}.border-\\[var\\(--td-component-border\\)\\][data-v-e3082b25]{border-color:var(--td-component-border)}.rounded-lg[data-v-e3082b25]{border-radius:.5rem}.rounded-xl[data-v-e3082b25]{border-radius:.75rem}.border-dashed[data-v-e3082b25]{border-style:dashed}.bg-\\[var\\(--td-bg-color-secondarycontainer\\)\\][data-v-e3082b25]{background-color:var(--td-bg-color-secondarycontainer)}.p-2[data-v-e3082b25]{padding:.5rem}.p-3[data-v-e3082b25]{padding:.75rem}.p-3\\.5[data-v-e3082b25]{padding:.875rem}.pb-8[data-v-e3082b25]{padding-bottom:2rem}.text-\\[11px\\][data-v-e3082b25]{font-size:11px}.text-xs[data-v-e3082b25]{font-size:.75rem;line-height:1rem}.text-\\[var\\(--td-text-color-primary\\)\\][data-v-e3082b25]{color:var(--td-text-color-primary)}.text-\\[var\\(--td-text-color-secondary\\)\\][data-v-e3082b25]{color:var(--td-text-color-secondary)}.text-blue-500[data-v-e3082b25]{--un-text-opacity:1;color:rgb(59 130 246 / var(--un-text-opacity))}.leading-relaxed[data-v-e3082b25]{line-height:1.625}.outline[data-v-e3082b25]{outline-style:solid}@media(min-width:640px){.sm\\:text-sm[data-v-e3082b25]{font-size:.875rem;line-height:1.25rem}}@media(min-width:768px){.md\\:grid-cols-2[data-v-e3082b25]{grid-template-columns:repeat(2,minmax(0,1fr))}.md\\:grid-cols-3[data-v-e3082b25]{grid-template-columns:repeat(3,minmax(0,1fr))}.md\\:grid-cols-4[data-v-e3082b25]{grid-template-columns:repeat(4,minmax(0,1fr))}}")),document.head.appendChild(e)}}catch(t){console.error("vite-plugin-css-injected-by-js",t)}})();
+(function(){"use strict";try{if(typeof document<"u"){var a=document.createElement("style");a.appendChild(document.createTextNode("@keyframes t-spin{0%{transform:rotate(0)}to{transform:rotate(360deg)}}.t-icon{display:inline-block;vertical-align:middle;width:1em;height:1em}.t-icon:before{font-family:unset}.t-icon-loading{animation:t-spin 1s linear infinite}.t-icon.t-size-s,i.t-size-s{font-size:14px}.t-icon.t-size-m,i.t-size-m{font-size:16px}.t-icon.t-size-l,i.t-size-l{font-size:18px}.mod-updater[data-v-2b108a98]{width:100%}.grid[data-v-2b108a98]{display:grid}.grid-cols-1[data-v-2b108a98]{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2[data-v-2b108a98]{grid-template-columns:repeat(2,minmax(0,1fr))}.mx-auto[data-v-2b108a98]{margin-left:auto;margin-right:auto}.mb-1[data-v-2b108a98]{margin-bottom:.25rem}.mb-3[data-v-2b108a98]{margin-bottom:.75rem}.mb-4[data-v-2b108a98]{margin-bottom:1rem}.mt-0\\.5[data-v-2b108a98]{margin-top:.125rem}.mt-2[data-v-2b108a98]{margin-top:.5rem}.w-full[data-v-2b108a98]{width:100%}.flex[data-v-2b108a98]{display:flex}.shrink-0[data-v-2b108a98]{flex-shrink:0}.flex-col[data-v-2b108a98]{flex-direction:column}.items-start[data-v-2b108a98]{align-items:flex-start}.items-center[data-v-2b108a98]{align-items:center}.justify-between[data-v-2b108a98]{justify-content:space-between}.gap-1[data-v-2b108a98]{gap:.25rem}.gap-2[data-v-2b108a98]{gap:.5rem}.gap-3[data-v-2b108a98]{gap:.75rem}.border[data-v-2b108a98]{border-width:1px}.border-b[data-v-2b108a98]{border-bottom-width:1px}.border-\\[var\\(--td-component-border\\)\\][data-v-2b108a98]{border-color:var(--td-component-border)}.rounded-lg[data-v-2b108a98]{border-radius:.5rem}.rounded-xl[data-v-2b108a98]{border-radius:.75rem}.border-dashed[data-v-2b108a98]{border-style:dashed}.bg-\\[var\\(--td-bg-color-secondarycontainer\\)\\][data-v-2b108a98]{background-color:var(--td-bg-color-secondarycontainer)}.p-2[data-v-2b108a98]{padding:.5rem}.p-3[data-v-2b108a98]{padding:.75rem}.p-3\\.5[data-v-2b108a98]{padding:.875rem}.pb-8[data-v-2b108a98]{padding-bottom:2rem}.text-\\[11px\\][data-v-2b108a98]{font-size:11px}.text-xs[data-v-2b108a98]{font-size:.75rem;line-height:1rem}.text-\\[var\\(--td-text-color-primary\\)\\][data-v-2b108a98]{color:var(--td-text-color-primary)}.text-\\[var\\(--td-text-color-secondary\\)\\][data-v-2b108a98]{color:var(--td-text-color-secondary)}.text-blue-500[data-v-2b108a98]{--un-text-opacity:1;color:rgb(59 130 246 / var(--un-text-opacity))}.leading-relaxed[data-v-2b108a98]{line-height:1.625}.outline[data-v-2b108a98]{outline-style:solid}@media(min-width:640px){.sm\\:text-sm[data-v-2b108a98]{font-size:.875rem;line-height:1.25rem}}@media(min-width:768px){.md\\:grid-cols-2[data-v-2b108a98]{grid-template-columns:repeat(2,minmax(0,1fr))}.md\\:grid-cols-3[data-v-2b108a98]{grid-template-columns:repeat(3,minmax(0,1fr))}.md\\:grid-cols-4[data-v-2b108a98]{grid-template-columns:repeat(4,minmax(0,1fr))}}")),document.head.appendChild(a)}}catch(t){console.error("vite-plugin-css-injected-by-js",t)}})();
 function G(e) {
   return e && e.__esModule && Object.prototype.hasOwnProperty.call(e, "default") ? e.default : e;
 }
@@ -486,7 +486,7 @@ const fe = /* @__PURE__ */ t.defineComponent({
             ]),
             t.createElementVNode("div", { class: "grid grid-cols-1 md:grid-cols-2 gap-3 p-3 border-b border-dashed border-[var(--td-component-border)]" }, [
               t.createElementVNode("div", { class: "flex flex-col gap-1" }, [
-                t.createElementVNode("span", { class: "text-[11px] text-[var(--td-text-color-secondary)]" }, "旧实例 ID（26.3）"),
+                t.createElementVNode("span", { class: "text-[11px] text-[var(--td-text-color-secondary)]" }, "源实例 ID"),
                 t.createVNode(C, {
                   modelValue: a.value.sourceServerId,
                   "onUpdate:modelValue": s[0] || (s[0] = (i) => a.value.sourceServerId = i),
@@ -496,7 +496,7 @@ const fe = /* @__PURE__ */ t.defineComponent({
                 }, null, 8, ["modelValue"])
               ]),
               t.createElementVNode("div", { class: "flex flex-col gap-1" }, [
-                t.createElementVNode("span", { class: "text-[11px] text-[var(--td-text-color-secondary)]" }, "新实例 ID（26.4）"),
+                t.createElementVNode("span", { class: "text-[11px] text-[var(--td-text-color-secondary)]" }, "目标实例 ID"),
                 t.createVNode(C, {
                   modelValue: a.value.targetServerId,
                   "onUpdate:modelValue": s[1] || (s[1] = (i) => a.value.targetServerId = i),
@@ -510,7 +510,7 @@ const fe = /* @__PURE__ */ t.defineComponent({
                 t.createVNode(w, {
                   modelValue: a.value.gameVersion,
                   "onUpdate:modelValue": s[2] || (s[2] = (i) => a.value.gameVersion = i),
-                  placeholder: "26.4",
+                  placeholder: "例如 26.4",
                   clearable: ""
                 }, null, 8, ["modelValue"])
               ]),
@@ -693,7 +693,7 @@ const fe = /* @__PURE__ */ t.defineComponent({
   for (const [l, n] of r)
     o[l] = n;
   return o;
-}, ge = /* @__PURE__ */ pe(fe, [["__scopeId", "data-v-e3082b25"]]), ye = {
+}, ge = /* @__PURE__ */ pe(fe, [["__scopeId", "data-v-2b108a98"]]), ye = {
   name: "MSLX.Plugin.ModUpdater",
   version: "0.1.0",
   routes: [],

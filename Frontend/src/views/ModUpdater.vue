@@ -101,16 +101,16 @@ const columns = [
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-3 p-3 border-b border-dashed border-[var(--td-component-border)]">
         <div class="flex flex-col gap-1">
-          <span class="text-[11px] text-[var(--td-text-color-secondary)]">旧实例 ID（26.3）</span>
+          <span class="text-[11px] text-[var(--td-text-color-secondary)]">源实例 ID</span>
           <t-input-number v-model="form.sourceServerId" :min="0" theme="normal" class="w-full" />
         </div>
         <div class="flex flex-col gap-1">
-          <span class="text-[11px] text-[var(--td-text-color-secondary)]">新实例 ID（26.4）</span>
+          <span class="text-[11px] text-[var(--td-text-color-secondary)]">目标实例 ID</span>
           <t-input-number v-model="form.targetServerId" :min="0" theme="normal" class="w-full" />
         </div>
         <div class="flex flex-col gap-1">
           <span class="text-[11px] text-[var(--td-text-color-secondary)]">目标游戏版本</span>
-          <t-input v-model="form.gameVersion" placeholder="26.4" clearable />
+          <t-input v-model="form.gameVersion" placeholder="例如 26.4" clearable />
         </div>
         <div class="flex flex-col gap-1">
           <span class="text-[11px] text-[var(--td-text-color-secondary)]">加载器</span>

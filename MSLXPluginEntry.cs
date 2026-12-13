@@ -16,7 +16,7 @@ public class MSLXPluginEntry : IPlugin
     public string Id => "mslx-plugin-mod-updater";
     public string Name => "整合包版本升级";
     public string Description => "把旧版本实例的 mod 按新游戏版本从 Modrinth 重新解析并下载，列出无法自动处理的清单，可选复制存档";
-    public string Version => "0.3.0";
+    public string Version => "0.3.1";
     public string Icon => "icon.png";
     public bool HasPublicPages => false;
     public string MinSDKVersion => "1.8.1";
