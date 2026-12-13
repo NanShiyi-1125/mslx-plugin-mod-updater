@@ -23,6 +23,9 @@ const form = ref<UpdaterConfig>({
   copyWorlds: true,
   overwriteWorld: false,
   overwriteMods: true,
+  migrateWhitelist: true,
+  migrateBridge: true,
+  copyServerJson: true,
 });
 
 const load = async () => {
@@ -131,6 +134,18 @@ const columns = [
         <div class="flex items-center justify-between">
           <span class="text-xs">覆盖同名 mod</span>
           <t-switch v-model="form.overwriteMods" />
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-xs">迁移白名单插件配置与记录</span>
+          <t-switch v-model="form.migrateWhitelist" />
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-xs">迁移群服互通配置</span>
+          <t-switch v-model="form.migrateBridge" />
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-xs">复制 white/ops/封禁 json</span>
+          <t-switch v-model="form.copyServerJson" />
         </div>
       </div>
 

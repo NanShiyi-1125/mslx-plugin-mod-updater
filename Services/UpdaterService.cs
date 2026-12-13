@@ -12,11 +12,13 @@ public class UpdaterService
 {
     private static readonly HttpClient Http = new() { Timeout = TimeSpan.FromMinutes(5) };
     private readonly UpdaterConfigService _configService;
+    private readonly PluginMigrationService _migration;
     private readonly ModrinthClient _modrinth = new();
 
-    public UpdaterService(UpdaterConfigService configService)
+    public UpdaterService(UpdaterConfigService configService, PluginMigrationService migration)
     {
         _configService = configService;
+        _migration = migration;
     }
 
     private static string? GetBase(uint serverId)
@@ -158,6 +160,26 @@ public class UpdaterService
         if (copyWorlds && config.CopyWorlds)
         {
             CopyWorlds(report, config);
+        }
+
+        // 把周边插件的实例配置一并搬过去
+        if (config.MigrateWhitelist)
+        {
+            report.Messages.AddRange(_migration.MigrateWhitelist(config.SourceServerId, config.TargetServerId));
+        }
+
+        if (config.MigrateBridge)
+        {
+            report.Messages.AddRange(_migration.MigrateBridge(config.SourceServerId, config.TargetServerId));
+        }
+
+        if (config.CopyServerJson)
+        {
+            var sourceBasePath = GetBase(config.SourceServerId);
+            if (sourceBasePath != null)
+            {
+                report.Messages.AddRange(_migration.CopyServerJson(sourceBasePath, targetBase));
+            }
         }
 
         return report;

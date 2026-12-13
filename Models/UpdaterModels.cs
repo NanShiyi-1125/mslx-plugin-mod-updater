@@ -22,6 +22,15 @@ public class UpdaterConfig
 
     /// <summary>目标 mods 已有同名文件时是否覆盖</summary>
     public bool OverwriteMods { get; set; } = true;
+
+    /// <summary>迁移白名单插件的实例配置与审计记录</summary>
+    public bool MigrateWhitelist { get; set; } = true;
+
+    /// <summary>迁移群服互通插件的实例配置</summary>
+    public bool MigrateBridge { get; set; } = true;
+
+    /// <summary>复制白名单、OP、封禁等根目录 json</summary>
+    public bool CopyServerJson { get; set; } = true;
 }
 
 public class ModResolution

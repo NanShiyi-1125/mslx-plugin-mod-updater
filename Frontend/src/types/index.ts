@@ -6,6 +6,9 @@ export interface UpdaterConfig {
   copyWorlds: boolean;
   overwriteWorld: boolean;
   overwriteMods: boolean;
+  migrateWhitelist: boolean;
+  migrateBridge: boolean;
+  copyServerJson: boolean;
 }
 
 export interface ModResolution {

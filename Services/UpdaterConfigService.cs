@@ -60,6 +60,9 @@ public class UpdaterConfigService
             current.CopyWorlds = config.CopyWorlds;
             current.OverwriteWorld = config.OverwriteWorld;
             current.OverwriteMods = config.OverwriteMods;
+            current.MigrateWhitelist = config.MigrateWhitelist;
+            current.MigrateBridge = config.MigrateBridge;
+            current.CopyServerJson = config.CopyServerJson;
 
             root["Updater"] = JObject.FromObject(current);
             GetBridge()?.WriteConfig(root);
